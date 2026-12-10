@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ebrahim Abdelghany | Python, Machine Learning and Computer Vision</title>
+  <meta name="description" content="Ebrahim Abdelghany is a Computer Science student at OVGU Magdeburg who builds and tests machine learning systems: NLP classifiers, computer vision tools and FastAPI services. Open to working student roles.">
+  <meta name="author" content="Ebrahim Abdelghany">
+  <link rel="canonical" href="https://ennap3a.github.io/">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Ebrahim Abdelghany | Python, Machine Learning and Computer Vision">
+  <meta property="og:description" content="Computer Science student at OVGU Magdeburg. I build machine learning systems end to end and write down where they fail.">
+  <meta property="og:url" content="https://ennap3a.github.io/">
+  <meta property="og:image" content="https://ennap3a.github.io/assets/time-is-brain.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e1112'/%3E%3Ctext x='32' y='43' font-family='Menlo,monospace' font-size='30' font-weight='700' text-anchor='middle' fill='%233ddc84'%3EEA%3C/text%3E%3C/svg%3E">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Ebrahim Abdelghany",
+    "url": "https://ennap3a.github.io/",
+    "jobTitle": "Computer Science student",
+    "description": "Computer Science student at OVGU Magdeburg who builds and tests machine learning systems in Python.",
+    "address": { "@type": "PostalAddress", "addressLocality": "Magdeburg", "addressCountry": "DE" },
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "Otto von Guericke University Magdeburg" },
+    "knowsAbout": ["Python", "Machine Learning", "Natural Language Processing", "Computer Vision", "FastAPI", "scikit-learn", "OpenCV", "YOLO"],
+    "knowsLanguage": ["ar", "en", "de"],
+    "sameAs": [
+      "https://github.com/ennap3a",
+      "https://www.linkedin.com/in/ebrahim-abdelghany-635246255/"
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f6f5f0;
+      --card: #ffffff;
+      --ink: #14181a;
+      --muted: #596066;
+      --line: #dedbd1;
+      --accent: #0a6f3d;
+      --accent-soft: #e2f0e7;
+      --warn: #a8500a;
+      --warn-soft: #f7e8d6;
+      --sans: "Inter", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+      --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+      --wrap: 68rem;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1011;
+        --card: #14181a;
+        --ink: #e8ebe7;
+        --muted: #99a29e;
+        --line: #262c2d;
+        --accent: #3ddc84;
+        --accent-soft: #11291c;
+        --warn: #f0a04b;
+        --warn-soft: #2e2012;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 0.2em; text-decoration-thickness: 1.5px; }
+    a:hover { color: var(--accent); }
+    a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 1.5rem; }
+    .skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--bg); padding: 0.5rem 1rem; z-index: 10; }
+    .skip:focus { left: 1rem; top: 1rem; }
+
+    /* Small monospace labels used across the page */
+    .label {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Top bar */
+    header.top {
+      position: sticky; top: 0; z-index: 5;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 3.5rem; }
+    .brand { font-family: var(--mono); font-weight: 700; font-size: 0.9rem; text-decoration: none; }
+    .brand span { color: var(--accent); }
+    nav ul { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
+    nav a { font-size: 0.9rem; text-decoration: none; color: var(--muted); }
+    nav a:hover { color: var(--ink); }
+    @media (max-width: 34rem) { nav li.hide-s { display: none; } nav ul { gap: 1rem; } }
+
+    /* Hero */
+    .hero { padding: clamp(3.5rem, 9vw, 7rem) 0 clamp(3rem, 6vw, 5rem); }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 3rem; align-items: end; }
+    h1 {
+      font-size: clamp(2.6rem, 8vw, 5.25rem);
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      font-weight: 700;
+      margin: 1rem 0 1.5rem;
+      text-wrap: balance;
+    }
+    .lead { font-size: clamp(1.15rem, 2.2vw, 1.4rem); line-height: 1.45; max-width: 34em; margin: 0 0 2rem; }
+    .lead em { font-style: normal; background: linear-gradient(transparent 62%, var(--accent-soft) 62%); }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.7rem 1.1rem;
+      border: 1px solid var(--ink);
+      border-radius: 6px;
+      font-size: 0.95rem; font-weight: 600;
+      text-decoration: none;
+      transition: background 0.15s, color 0.15s;
+    }
+    .btn.primary { background: var(--ink); color: var(--bg); }
+    .btn.primary:hover { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+    .btn:hover { background: var(--ink); color: var(--bg); }
+    .now { border-top: 2px solid var(--ink); padding-top: 1rem; margin: 0; }
+    .now div { padding: 0.75rem 0; border-bottom: 1px solid var(--line); }
+    .now dt { margin-bottom: 0.15rem; }
+    .now dd { margin: 0; font-size: 0.95rem; line-height: 1.45; }
+    .dot { display: inline-block; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--accent); margin-right: 0.4rem; vertical-align: 0.05em; }
+    @media (max-width: 52rem) { .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; } }
+
+    /* Sections */
+    section { padding: clamp(3rem, 6vw, 5rem) 0; border-top: 1px solid var(--line); }
+    .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
+    h2 { font-size: clamp(1.6rem, 3.5vw, 2.25rem); letter-spacing: -0.025em; line-height: 1.1; margin: 0; }
+    h3 { font-size: 1.25rem; letter-spacing: -0.015em; line-height: 1.25; margin: 0 0 0.5rem; }
+    p { margin: 0 0 1rem; }
+
+    /* Featured project */
+    .feature {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+    .feature-body { padding: clamp(1.5rem, 3vw, 2.5rem); }
+    .feature h3 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 0.75rem; }
+    .feature-img { border-left: 1px solid var(--line); background: #fff; display: flex; align-items: center; }
+    .feature-img img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+    @media (max-width: 52rem) {
+      .feature { grid-template-columns: 1fr; }
+      .feature-img { border-left: 0; border-top: 1px solid var(--line); max-height: 20rem; overflow: hidden; }
+    }
+
+    /* The "where it works / where it breaks" bars */
+    .scores { margin: 1.5rem 0; display: grid; gap: 1rem; }
+    .score-row { display: grid; gap: 0.35rem; }
+    .score-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-size: 0.9rem; }
+    .score-top b { font-family: var(--mono); font-size: 1.05rem; }
+    .bar { height: 0.6rem; background: var(--line); border-radius: 99px; overflow: hidden; }
+    .bar i { display: block; height: 100%; border-radius: 99px; background: var(--accent); }
+    .bar.low i { background: var(--warn); }
+    .score-note { font-size: 0.9rem; color: var(--muted); margin: 0; }
+
+    /* Project cards */
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+    @media (max-width: 46rem) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+    .card-img { aspect-ratio: 16 / 9; overflow: hidden; border-bottom: 1px solid var(--line); background: #0d1011; }
+    .card-img img { width: 100%; height: 100%; object-fit: cover; }
+    .card-body { padding: 1.5rem; display: flex; flex-direction: column; flex: 1; }
+    .card-body p { font-size: 0.98rem; }
+    .limit {
+      font-size: 0.9rem; line-height: 1.45;
+      border-left: 3px solid var(--warn);
+      background: var(--warn-soft);
+      padding: 0.6rem 0.8rem; border-radius: 0 6px 6px 0;
+      margin: 0 0 1.25rem;
+    }
+    .limit b { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--warn); display: block; margin-bottom: 0.1rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin: 0 0 1.25rem; }
+    .tags li { font-family: var(--mono); font-size: 0.72rem; padding: 0.2rem 0.5rem; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); }
+    .more { margin-top: auto; font-weight: 600; font-size: 0.95rem; }
+    .text-card .card-body { justify-content: flex-start; }
+
+    /* Experience */
+    .rows { border-top: 2px solid var(--ink); }
+    .row { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1.5rem; padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
+    .row h3 { font-size: 1.1rem; margin-bottom: 0.15rem; }
+    .row .where { color: var(--muted); font-size: 0.95rem; margin-bottom: 0.6rem; }
+    .row ul { margin: 0; padding-left: 1.1rem; font-size: 0.98rem; }
+    .row li { margin-bottom: 0.3rem; }
+    @media (max-width: 40rem) { .row { grid-template-columns: 1fr; gap: 0.4rem; } }
+    .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; }
+    @media (max-width: 52rem) { .two { grid-template-columns: 1fr; } }
+    .two h2 { margin-bottom: 2rem; }
+
+    /* Skills */
+    .skills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; }
+    @media (max-width: 58rem) { .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 30rem) { .skills { grid-template-columns: 1fr; } }
+    .skills div { border-top: 2px solid var(--ink); padding-top: 0.9rem; }
+    .skills ul { list-style: none; padding: 0; margin: 0.6rem 0 0; font-size: 0.98rem; }
+    .skills li { padding: 0.25rem 0; border-bottom: 1px solid var(--line); }
+
+    /* Contact */
+    .contact h2 { font-size: clamp(2rem, 6vw, 3.5rem); letter-spacing: -0.035em; max-width: 14em; margin-bottom: 1.25rem; text-wrap: balance; }
+    .contact p { max-width: 36em; color: var(--muted); margin-bottom: 2rem; }
+    footer { border-top: 1px solid var(--line); padding: 1.5rem 0 2.5rem; font-size: 0.85rem; color: var(--muted); }
+    footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#work">Skip to projects</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#top">ebrahim<span>.</span>abdelghany</a>
+      <nav aria-label="Sections">
+        <ul>
+          <li><a href="#work">Projects</a></li>
+          <li class="hide-s"><a href="#experience">Experience</a></li>
+          <li class="hide-s"><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <div class="hero-grid">
+        <div>
+          <p class="label">Magdeburg, Germany · Computer Science @ OVGU</p>
+          <h1>Ebrahim Abdelghany</h1>
+          <p class="lead">I build machine learning systems end to end: clean the data, compare models fairly, ship them as tested services, and <em>write down where they fail</em>.</p>
+          <div class="actions">
+            <a class="btn primary" href="#work">See the projects</a>
+            <a class="btn" href="https://github.com/ennap3a" rel="me">GitHub</a>
+            <a class="btn" href="https://www.linkedin.com/in/ebrahim-abdelghany-635246255/" rel="me">LinkedIn</a>
+          </div>
+        </div>
+        <dl class="now" aria-label="Current status">
+          <div>
+            <dt class="label"><span class="dot"></span>Looking for</dt>
+            <dd>A working student job (Werkstudent) or internship in AI, data or Python</dd>
+          </div>
+          <div>
+            <dt class="label">Availability</dt>
+            <dd>Up to 20 h/week in the semester, full-time in breaks</dd>
+          </div>
+          <div>
+            <dt class="label">Where</dt>
+            <dd>Magdeburg, Berlin, Leipzig or remote</dd>
+          </div>
+          <div>
+            <dt class="label">Languages</dt>
+            <dd>Arabic (native) · English (C1) · German (B2)</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <section id="work">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Projects</h2>
+          <p class="label">Each one says what it does and where it stops working</p>
+        </div>
+
+        <article class="feature">
+          <div class="feature-body">
+            <p class="label">NLP · Featured</p>
+            <h3>Spam Shield</h3>
+            <p>Sorts a message into normal, spam, phishing or toxic, gives a risk score and shows the words that drove the decision. Trained on 38,656 messages from three public datasets. Four models compared with 5-fold cross-validation, and the test set was used once.</p>
+            <div class="scores" role="group" aria-label="Macro-F1 on two test sets">
+              <div class="score-row">
+                <div class="score-top"><span>Held-out test set, 7,732 messages</span><b>0.918</b></div>
+                <div class="bar"><i style="width:91.8%"></i></div>
+              </div>
+              <div class="score-row">
+                <div class="score-top"><span>My own 40 hard, hand-written messages</span><b>0.495</b></div>
+                <div class="bar low"><i style="width:49.5%"></i></div>
+              </div>
+              <p class="score-note">Macro-F1. I wrote the second test to find where the model breaks, and the result is in the README.</p>
+            </div>
+            <ul class="tags">
+              <li>scikit-learn</li><li>spaCy</li><li>FastAPI</li><li>Streamlit</li><li>pytest</li><li>GitHub Actions</li>
+            </ul>
+            <p class="more"><a href="https://github.com/ennap3a/spam-shield">Code and full write-up on GitHub →</a></p>
+          </div>
+          <div class="feature-img">
+            <img src="assets/spam-shield.jpg" width="800" height="537" alt="Spam Shield app marking a bank message as phishing with an 87% risk score and the words that caused it">
+          </div>
+        </article>
+
+        <div class="grid">
+          <article class="card">
+            <div class="card-img"><img src="assets/retail.jpg" width="800" height="500" loading="lazy" alt="Review screen showing one suspected concealment event with the frame, the person crop and an evidence clip"></div>
+            <div class="card-body">
+              <p class="label">Computer vision</p>
+              <h3>Retail theft review tool</h3>
+              <p>Reviews shop CCTV for suspected concealment. A behaviour model trained on 365 labelled clips scores body movement from pose keypoints, next to explainable zone rules. It cuts a short evidence clip for every alert.</p>
+              <p class="limit"><b>By design</b>It never accuses anyone. Every alert is a suspected event that a trained person confirms or dismisses.</p>
+              <ul class="tags"><li>YOLO11 Pose</li><li>ByteTrack</li><li>ST-GCN</li><li>OpenCV</li><li>Streamlit</li></ul>
+              <p class="more"><a href="https://github.com/ennap3a/retail-theft-detection">View on GitHub →</a></p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-img"><img src="assets/time-is-brain.jpg" width="1200" height="675" loading="lazy" alt="Title card: Which hospital should the ambulance drive to? Map of stroke units in Saxony-Anhalt"></div>
+            <div class="card-body">
+              <p class="label">Hackathon · Dec 2026</p>
+              <h3>Time Is Brain</h3>
+              <p>Stroke routing decision aid built with Team Tiramisu at the MedTech &amp; More Hackathon Magdeburg. I built the step that turns an emergency call into structured stroke data, designed the clinical test scenarios and evaluated the routing decisions.</p>
+              <p class="limit"><b>Limit</b>Synthetic data only, not a medical device. The LLM only extracts fields. Scoring and routing are deterministic and unit-tested.</p>
+              <ul class="tags"><li>FastAPI</li><li>LLM extraction</li><li>React</li><li>Evaluation</li></ul>
+              <p class="more"><a href="https://github.com/Adarshpandey2003/team-tiramisu">Team repository →</a></p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-img"><img src="assets/escalator.jpg" width="1200" height="675" loading="lazy" alt="CCTV frame of an escalator with tracked people and counting lines"></div>
+            <div class="card-body">
+              <p class="label">Computer vision</p>
+              <h3>Escalator people counter</h3>
+              <p>Detects and tracks people in CCTV footage and counts who goes up or down, using body-centre line crossings inside a marked zone.</p>
+              <p class="limit"><b>Human check</b>Every crossing is exported to Excel with an ID, a direction and a photo, so a person can verify the count.</p>
+              <ul class="tags"><li>YOLO11</li><li>BoT-SORT</li><li>OpenCV</li><li>Pandas</li></ul>
+              <p class="more"><a href="https://github.com/ennap3a/escalator-direction-analysis">View on GitHub →</a></p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-img"><img src="assets/traffic.jpg" width="1200" height="675" loading="lazy" alt="Bridge plaza with tracked vehicles, direction labels and counts"></div>
+            <div class="card-body">
+              <p class="label">Computer vision</p>
+              <h3>Traffic monitoring</h3>
+              <p>Detects cars, trucks and buses at a bridge plaza, gives each a tracking ID, splits inbound from outbound and produces heatmaps and Excel reports. 91 vehicles counted on the demo clip.</p>
+              <p class="limit"><b>Limit</b>Speed estimates are not validated against known distances yet, and the README says so.</p>
+              <ul class="tags"><li>Detection</li><li>Tracking</li><li>Homography</li><li>OpenCV</li></ul>
+              <p class="more"><a href="https://github.com/ennap3a/intelligent-traffic-monitoring">View on GitHub →</a></p>
+            </div>
+          </article>
+
+          <article class="card text-card">
+            <div class="card-body">
+              <p class="label">Automation · Privacy</p>
+              <h3>Uni Mail Assistant</h3>
+              <p>Checks university webmail, Gmail and Matrix groups in the background, finds deadlines, exams and messages that need a reply, and sends them to Apple Reminders, Calendar or Telegram.</p>
+              <p class="limit"><b>By design</b>Runs only on your own computer and is read-only. Bank numbers, IDs and links are removed before any text reaches the AI.</p>
+              <ul class="tags"><li>Python</li><li>Gemini API</li><li>macOS</li><li>Telegram</li></ul>
+              <p class="more"><a href="https://github.com/ennap3a/uni-mail-assistant">View on GitHub →</a></p>
+            </div>
+          </article>
+
+          <article class="card text-card">
+            <div class="card-body">
+              <p class="label">Document AI</p>
+              <h3>Supplier spec extractor</h3>
+              <p>Reads supplier PDFs, pulls out fields like material, tolerance and warranty, and validates them. A reviewer can correct results, every change is logged, and the output goes to Excel.</p>
+              <p class="limit"><b>Limit</b>Scores 100% on a 250-field test set, but that set is synthetic. It has not been measured on real supplier documents.</p>
+              <ul class="tags"><li>PyMuPDF</li><li>Tesseract OCR</li><li>Pydantic</li><li>Pandas</li></ul>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-img" style="background:#fff"><img src="assets/pcb.jpg" width="1200" height="849" loading="lazy" alt="Schematic of a custom ATmega168 board with an FT232RL USB interface"></div>
+            <div class="card-body">
+              <p class="label">Electronics</p>
+              <h3>PCB design in Altium</h3>
+              <p>Boards from my engineering studies: an ATmega168 board with an FT232RL USB interface, a PIC16F877A thermocouple temperature controller, an ATX bench supply and a dual-axis solar tracker.</p>
+              <ul class="tags"><li>Altium Designer</li><li>Proteus</li><li>PIC</li><li>AVR</li><li>Embedded C</li></ul>
+              <p class="more"><a href="https://github.com/ennap3a?tab=repositories&amp;q=pcb">Hardware repositories →</a></p>
+            </div>
+          </article>
+
+          <article class="card text-card">
+            <div class="card-body">
+              <p class="label">Machine learning · Analytics</p>
+              <h3>Prediction apps and dashboards</h3>
+              <p>A phone-price model (R² 0.971 on the test set) and a Udemy course-rating model built on 13.6K courses, both usable through Streamlit forms. Plus a Power BI dashboard on workforce attrition and pay.</p>
+              <ul class="tags"><li>scikit-learn</li><li>Random Forest</li><li>Streamlit</li><li>Power BI</li></ul>
+              <p class="more">
+                <a href="https://github.com/ennap3a/cell-phone-price-prediction">Phone prices</a> ·
+                <a href="https://github.com/ennap3a/udemy-course-rating-prediction">Course ratings</a> ·
+                <a href="https://github.com/ennap3a/workforce-analytics-power-bi">Power BI</a>
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="wrap two">
+        <div>
+          <h2>Experience</h2>
+          <div class="rows">
+            <div class="row">
+              <p class="label">2026 · Remote</p>
+              <div>
+                <h3>AI Evaluation Contributor</h3>
+                <p class="where">Independent projects</p>
+                <ul>
+                  <li>Wrote task specs, reference fixes and tests for changes in the Python libraries NetworkX, xarray and Starlette.</li>
+                  <li>Reviewed coding-agent runs: did the code work, were edge cases covered, did the agent follow the instructions.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="row">
+              <p class="label">Mar–Nov 2024 · Remote</p>
+              <div>
+                <h3>Code Expert and Math AI Trainer</h3>
+                <p class="where">Outlier AI</p>
+                <ul>
+                  <li>Wrote and reviewed code examples used to train AI models, and fixed broken snippets.</li>
+                  <li>Checked model answers to math problems step by step and corrected the wrong ones.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="row">
+              <p class="label">Jan–Jul 2025</p>
+              <div>
+                <h3>Data Science &amp; AI member</h3>
+                <p class="where">GDG on Campus, Benha University</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h2>Education</h2>
+          <div class="rows">
+            <div class="row">
+              <p class="label">In progress</p>
+              <div>
+                <h3>B.Sc. Computer Science</h3>
+                <p class="where">Otto von Guericke University Magdeburg, bilingual programme</p>
+              </div>
+            </div>
+            <div class="row">
+              <p class="label">Before OVGU</p>
+              <div>
+                <h3>Communication &amp; Computer Engineering studies</h3>
+                <p class="where">Benha University, Egypt</p>
+              </div>
+            </div>
+            <div class="row">
+              <p class="label">Certificates</p>
+              <div>
+                <ul>
+                  <li>IELTS Academic 7.0 (English C1)</li>
+                  <li>Python for Computer Vision with OpenCV and Deep Learning</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <div class="sec-head"><h2>Skills</h2></div>
+        <div class="skills">
+          <div>
+            <p class="label">Machine learning &amp; NLP</p>
+            <ul><li>scikit-learn</li><li>spaCy, TF-IDF</li><li>SVM, XGBoost</li><li>Cross-validation, calibration</li><li>Error analysis</li><li>PyTorch (basics)</li></ul>
+          </div>
+          <div>
+            <p class="label">Computer vision</p>
+            <ul><li>OpenCV</li><li>YOLO, YOLO Pose</li><li>ByteTrack, BoT-SORT</li><li>Keypoints, homography</li><li>OCR: Tesseract, PyMuPDF</li><li>FFmpeg</li></ul>
+          </div>
+          <div>
+            <p class="label">Python &amp; testing</p>
+            <ul><li>FastAPI, Pydantic, REST</li><li>Pandas, NumPy</li><li>Streamlit</li><li>pytest, ruff</li><li>Git, GitHub Actions</li><li>Docker (basics)</li></ul>
+          </div>
+          <div>
+            <p class="label">Electronics</p>
+            <ul><li>Altium Designer, Proteus</li><li>Schematics, PCB layout</li><li>Arduino, PIC, AVR</li><li>Embedded C/C++</li><li>GPIO, PWM, UART</li><li>Sensors and actuators</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="wrap">
+        <p class="label">Contact</p>
+        <h2>Looking for a working student in AI, data or Python?</h2>
+        <p>I'm based in Magdeburg and can work up to 20 hours a week during the semester. The fastest way to reach me is a message on LinkedIn.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://www.linkedin.com/in/ebrahim-abdelghany-635246255/" rel="me">Message me on LinkedIn</a>
+          <a class="btn" href="https://github.com/ennap3a" rel="me">github.com/ennap3a</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Ebrahim Abdelghany</span>
+      <span>Plain HTML and CSS, hosted on GitHub Pages</span>
+    </div>
+  </footer>
+</body>
+</html>
